@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion Utilisateurs{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between mb-4">
+        <h1>Utilisateurs du Blog</h1>
+        <a href="{{ path('admin_user_new') }}" class="btn btn-primary">Créer un utilisateur</a>
+    </div>
+
+    <table class="table align-middle shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Utilisateur</th>
+                <th>Rôles</th>
+                <th>Statut</th>
+                <th class="text-center">Actions de compte</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <td>
+                    <strong>{{ user.firstName }} {{ user.lastName }}</strong><br>
+                    <small class="text-muted">{{ user.email }}</small>
+                </td>
+                <td>
+                    {% for role in user.roles %}
+                        <span class="badge {{ role == 'ROLE_ADMIN' ? 'bg-danger' : 'bg-info' }}">{{ role }}</span>
+                    {% endfor %}
+                </td>
+                <td>
+                    <a href="{{ path('admin_user_toggle', {id: user.id}) }}" class="btn btn-sm {{ user.isActive ? 'btn-success' : 'btn-outline-secondary' }}">
+                        {{ user.isActive ? 'Actif' : 'Désactivé' }}
+                    </a>
+                </td>
+                <td class="text-center">
+                    <div class="btn-group">
+                        {# Bouton Rôle #}
+                        <a href="{{ path('admin_user_toggle_role', {id: user.id}) }}" class="btn btn-sm btn-outline-dark">
+                            {{ 'ROLE_ADMIN' in user.roles ? 'Rétrograder' : 'Promouvoir Admin' }}
+                        </a>
+
+                        {# Bouton Supprimer #}
+                        <form method="post" action="{{ path('admin_user_delete', {id: user.id}) }}" onsubmit="return confirm('Supprimer définitivement cet utilisateur ?');" style="display:inline-block">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ user.id) }}">
+                            <button class="btn btn-sm btn-danger ms-1">Supprimer</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

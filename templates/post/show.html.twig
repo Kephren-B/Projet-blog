@@ -1,0 +1,9 @@
+<h3>Commentaires ({{ post.comments|filter(c => c.isApproved)|length }})</h3>
+
+{% for comment in post.comments %}
+    {% if comment.isApproved %}
+        <div class="comment">
+            <strong>{{ comment.author.firstName }}</strong> : {{ comment.content }}
+        </div>
+    {% endif %}
+{% endfor %}

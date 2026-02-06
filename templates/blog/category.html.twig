@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégorie : {{ category.name }}{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+            <li class="breadcrumb-item active">{{ category.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex align-items-center mb-4">
+        <h1 class="display-4">Articles : <span class="text-primary">{{ category.name }}</span></h1>
+        <span class="badge bg-secondary ms-3">{{ category.posts|length }} article(s)</span>
+    </div>
+
+    <hr>
+
+    <div class="row">
+        {% for post in category.posts %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {# Si tu as un champ image, tu peux l'ajouter ici #}
+                    <div class="card-body">
+                        <h5 class="card-title text-truncate">{{ post.title }}</h5>
+                        <p class="card-text text-muted">
+                            {{ post.content|slice(0, 100) ~ '...' }}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0">
+                        <a href="{{ path('post_show', {'id': post.id}) }}" class="btn btn-outline-primary w-100">
+                            Lire la suite
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center mt-5">
+                <i class="bi bi-emoji-frown display-1 text-muted"></i>
+                <p class="lead mt-3">Aucun article n'a été publié dans cette catégorie pour le moment.</p>
+                <a href="{{ path('app_home') }}" class="btn btn-primary">Retour à l'accueil</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

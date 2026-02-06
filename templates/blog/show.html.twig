@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }} - Blog Symfony{% endblock %}
+
+{% block body %}
+<article>
+    <h1 class="mb-3">{{ post.title }}</h1>
+    
+    <div class="text-muted mb-4">
+        <i class="bi bi-calendar"></i> {{ post.publishedAt|date('d/m/Y à H:i') }}
+        <i class="bi bi-person ms-3"></i> {{ post.author.firstName }} {{ post.author.lastName }}
+        <i class="bi bi-folder ms-3"></i> {{ post.category.name }}
+    </div>
+
+    {% if post.picture %}
+        <img src="{{ post.picture }}" class="img-fluid mb-4 rounded" alt="{{ post.title }}">
+    {% endif %}
+
+    <div class="content mb-5">
+        {{ post.content|nl2br }}
+    </div>
+</article>
+
+<hr>
+
+<section class="comments mt-5">
+    <h3 class="mb-4"><i class="bi bi-chat-dots"></i> Commentaires ({{ comments|length }})</h3>
+
+    {% if app.user %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Ajouter un commentaire</h5>
+                {{ form_start(comment_form) }}
+                    {{ form_row(comment_form.content) }}
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send"></i> Publier
+                    </button>
+                {{ form_end(comment_form) }}
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> 
+            Vous devez être <a href="{{ path('app_login') }}" class="alert-link">connecté</a> pour laisser un commentaire.
+        </div>
+    {% endif %}
+
+    <div class="comments-list mt-4">
+        {% for comment in comments %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="mb-0">
+                            <i class="bi bi-person-circle"></i> 
+                            {{ comment.author.firstName }} {{ comment.author.lastName }}
+                        </h6>
+                        <small class="text-muted">{{ comment.createdAt|date('d/m/Y à H:i') }}</small>
+                    </div>
+                    <p class="mb-0">{{ comment.content }}</p>
+                </div>
+            </div>
+        {% else %}
+            <p class="text-muted">Aucun commentaire pour le moment. Soyez le premier à commenter !</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

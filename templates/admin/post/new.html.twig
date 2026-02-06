@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel Article - Admin{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h4 mb-0">Rédiger un nouvel article</h2>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                        <div class="mb-3">
+                            {{ form_label(form.title, 'Titre de l\'article') }}
+                            {{ form_widget(form.title, {'attr': {'class': 'form-control', 'placeholder': 'Entrez un titre percutant'}}) }}
+                            {{ form_errors(form.title) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.category, 'Catégorie') }}
+                            {{ form_widget(form.category, {'attr': {'class': 'form-select'}}) }}
+                            {{ form_errors(form.category) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.picture, 'URL de l\'image (Optionnel)') }}
+                            {{ form_widget(form.picture, {'attr': {'class': 'form-control', 'placeholder': 'https://lien-vers-image.jpg'}}) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.content, 'Contenu de l\'article') }}
+                            {{ form_widget(form.content, {'attr': {'class': 'form-control', 'rows': '10'}}) }}
+                            {{ form_errors(form.content) }}
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">Annuler</a>
+                            <button type="submit" class="btn btn-success">Publier l'article</button>
+                        </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
